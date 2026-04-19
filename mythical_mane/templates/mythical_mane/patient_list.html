@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div class="mb-8">
+            <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Mythical Mane</p>
+            <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Patient directory</h1>
+            <p class="mt-3 max-w-3xl text-sm text-slate-600">
+                A read-only view of patient records with related owner and universe data.
+            </p>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl bg-white shadow ring-1 ring-slate-200">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Patient</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Color</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Date of Birth</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Owner</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Universe</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        {% for patient in patients %}
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 text-sm font-medium text-slate-900">{{ patient.name }}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">{{ patient.color|default:"—" }}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">
+                                {% if patient.dob %}
+                                    {{ patient.dob|date:"M j, Y" }}
+                                {% else %}
+                                    <span class="text-slate-400">Not provided</span>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-sm text-slate-600">{{ patient.owner.name }}</td>
+                            <td class="px-6 py-4 text-sm text-slate-600">{{ patient.universe.name }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="px-6 py-12 text-center text-sm text-slate-500">
+                                No patients were found in the database.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
