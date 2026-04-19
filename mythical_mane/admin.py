@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Diagnosis, Employee, Owner, Patient, ProcedureDefinition, Universe, Visit
+from .models import CareNote, Diagnosis, Employee, Owner, Patient, ProcedureDefinition, Universe, Visit
 
 
 @admin.register(Universe)
@@ -59,3 +59,11 @@ class DiagnosisAdmin(admin.ModelAdmin):
 class ProcedureDefinitionAdmin(admin.ModelAdmin):
     list_display = ("procedure_id", "name", "standard_cost", "description")
     search_fields = ("name", "description")
+
+
+@admin.register(CareNote)
+class CareNoteAdmin(admin.ModelAdmin):
+    list_display = ("id", "patient", "follow_up_date", "resolved", "created_at")
+    search_fields = ("patient__name", "note_text")
+    list_filter = ("resolved", "follow_up_date", "created_at")
+    date_hierarchy = "created_at"
