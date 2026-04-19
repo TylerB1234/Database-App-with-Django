@@ -23,3 +23,9 @@ python manage.py collectstatic
 ```python
 python manage.py runserver
 ```
+
+## Starter verification
+
+- Project booted in Codespaces/local environment
+- Initial page and admin route load
+- Baseline dependencies installed from requirements.txt
